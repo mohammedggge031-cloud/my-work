@@ -22,6 +22,7 @@ plugin  ui-ux-pro-max        nextlevelbuilder/ui-ux-pro-max-skill  ui-ux-pro-max
 plugin  21st                 21st-dev/claude-code-plugin         21st                     -  # مكتبة مكوّنات 21st.dev (محتاجة مفتاحك)
 plugin  claude-seo           AgriciDaniel/claude-seo             agricidaniel-claude-seo  -  optional  # SEO كامل: 29 skill و 20 agent — بيشغّل hooks حماية وفحص schema مع كل قراءة وتعديل ملف
 plugin  claude-mem           thedotmack/claude-mem               thedotmack               -  optional  # ذاكرة بين الجلسات — بيشغّل hooks وبرنامج في الخلفية
+plugin  banana-claude        AgriciDaniel/banana-claude          banana-claude-marketplace  -  optional  # صور بالـ AI من Gemini (توليد وتعديل) — بيشغّل سيرفر MCP بـ Python ومحتاج مفتاح Gemini مدفوع؛ ما يتستخدمش في مشروع قاعدته "ولا صورة AI"
 
 # Skills by Emil Kowalski: motion and interface detail
 skill  emil-design-eng               emilkowalski/skills  skills/emil-design-eng               0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # تلميع الواجهات والتفاصيل اللي بتفرق في الإحساس

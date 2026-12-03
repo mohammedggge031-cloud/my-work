@@ -9,6 +9,7 @@
 - **[sources.md](sources.md)** — كل المصادر الأصلية بنسخها، ولينك "إيه الجديد" لكل مصدر — للتحديث.
 - **[own/](own)** — الـ skills والـ agents اللي كتبتها: طريقة شغل وكالة كاملة (فريق مراجعين، مجلس مديرين، فحوص قبل التسليم).
 - **[templates/](templates)** — ملفات تبدأ بيها أي مشروع جديد.
+- **[playbook.md](playbook.md)** — الخطوات اللي بنمشي بيها في أي مشروع موقع بالترتيب، والدروس اللي اتعلمناها.
 
 ## الخلاصة — أمرين بس
 
@@ -94,10 +95,13 @@ bash ~/claude-toolkit/new-project.sh
 ## حاجات بتتظبط باليد
 كلها في [connectors.md](connectors.md): تسجيل دخول 21st، موصّلات حساب Claude (Figma، Vercel، Supabase، Semrush)، إضافة Claude في Chrome، وصلاحيات الماك، والبرامج — كل واحدة مرة واحدة على الجهاز.
 
+## مراجع للقراية
+- [wespreadjam/aeo-resources](https://github.com/wespreadjam/aeo-resources) — مقالات وأبحاث وأدوات عن الظهور في إجابات الذكاء الاصطناعي (AEO و GEO). مش skill ومن غير رخصة، فبيتقري من مصدره بس.
+
 ## الأدوات
 
 <!-- tools:start -->
-### Plugins (10)
+### Plugins (11)
 
 | الـ Plugin | بتعمل إيه | المصدر |
 |---|---|---|
@@ -111,6 +115,7 @@ bash ~/claude-toolkit/new-project.sh
 | `21st` | مكتبة مكوّنات 21st.dev (محتاجة مفتاحك) | [21st-dev/claude-code-plugin](https://github.com/21st-dev/claude-code-plugin) |
 | `claude-seo` (اختياري) | SEO كامل: 29 skill و 20 agent — بيشغّل hooks حماية وفحص schema مع كل قراءة وتعديل ملف | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |
 | `claude-mem` (اختياري) | ذاكرة بين الجلسات — بيشغّل hooks وبرنامج في الخلفية | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
+| `banana-claude` (اختياري) | صور بالـ AI من Gemini (توليد وتعديل) — بيشغّل سيرفر MCP بـ Python ومحتاج مفتاح Gemini مدفوع؛ ما يتستخدمش في مشروع قاعدته "ولا صورة AI" | [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude) |
 
 ### Skills (52)
 

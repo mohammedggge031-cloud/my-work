@@ -29,3 +29,4 @@
 | [21st-dev/claude-code-plugin](https://github.com/21st-dev/claude-code-plugin) | `21st` |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | `claude-seo` |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | `claude-mem` |
+| [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude) | `banana-claude` |
