@@ -112,7 +112,7 @@ bash ~/claude-toolkit/new-project.sh
 | `claude-seo` (اختياري) | SEO كامل: 29 skill و 20 agent — بيشغّل hooks حماية وفحص schema مع كل قراءة وتعديل ملف | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |
 | `claude-mem` (اختياري) | ذاكرة بين الجلسات — بيشغّل hooks وبرنامج في الخلفية | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
 
-### Skills (51)
+### Skills (52)
 
 | الـ Skill | بتعمل إيه | المصدر |
 |---|---|---|
@@ -160,6 +160,7 @@ bash ~/claude-toolkit/new-project.sh
 | `review-board` | مجلس 4 مديرين: يتعمل ولا لأ، يتسلّم ولا لأ | [الجايد ده](own/skills/review-board) |
 | `agency-review` | الوكالة كلها تنتقد الشغل بعد التنفيذ وتحسّنه | [الجايد ده](own/skills/agency-review) |
 | `page-research` | دراسة المتصدّرين في جوجل قبل أي صفحة | [الجايد ده](own/skills/page-research) |
+| `site-seo-audit` | تدقيق SEO شامل لموقع قائم: تقني، منافسين، كلمات، فهرسة، بالأولوية | [الجايد ده](own/skills/site-seo-audit) |
 | `brand-copywriter` | كتابة بصوت صاحب الشغل من غير أثر AI | [الجايد ده](own/skills/brand-copywriter) |
 | `expert-translation` | ترجمة خبير بالكلمة اللي أهل كل لغة بيدوّروا بيها | [الجايد ده](own/skills/expert-translation) |
 | `seo-i18n-check` | فحص SEO متعدد اللغات وبوتات الذكاء الاصطناعي | [الجايد ده](own/skills/seo-i18n-check) |

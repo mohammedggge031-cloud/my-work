@@ -48,6 +48,7 @@
 | صفحة أو مقال | `editorial-standard` (قبل وبعد) · `page-research` · `brand-copywriter` · `expert-translation` · `page-cro` · `schema-markup` · `seo-geo` |
 | ترجمة ولغات | `editorial-standard` · `expert-translation` · `i18n-localization` · `i18n-sync` · `seo-hreflang` · agent: `translation-reviewer` |
 | SEO تقني و GEO | `seo-i18n-check` · `seo-hreflang` · `nextjs-seo-indexing` · `programmatic-seo` · `seo-cannibalization-detector` · `seo-drift` · `schema-markup` · agents: `seo-geo-reviewer` `seo-specialist` |
+| تدقيق SEO لموقع قائم (ليه مش بيترتب، صفحات مش متفهرسة، مقارنة شاملة بالمنافسين) | `site-seo-audit` · `page-research` · `seo-i18n-check` · `seo-cannibalization-detector` · `seo-drift` · `market-research` |
 | فورم وتحويل وتكاملات | `form-cro` · `page-cro` · `click-path-audit` · agent: `qa-cro-reviewer` |
 | كود وقاعدة بيانات | `nextjs-app-router-patterns` · `react-performance` · `postgres-patterns` · `database-migrations` · `tdd-workflow` · agents: `react-reviewer` `typescript-reviewer` `database-reviewer` `silent-failure-hunter` |
 | سرعة وأداء | `react-performance` · `animation-performance` · agent: `performance-optimizer` · قياس Lighthouse فعلي |

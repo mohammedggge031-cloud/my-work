@@ -87,6 +87,7 @@ skill  brief-intake         toolkit  own/skills/brief-intake         -  # تسج
 skill  review-board         toolkit  own/skills/review-board         -  # مجلس 4 مديرين: يتعمل ولا لأ، يتسلّم ولا لأ
 skill  agency-review        toolkit  own/skills/agency-review        -  # الوكالة كلها تنتقد الشغل بعد التنفيذ وتحسّنه
 skill  page-research        toolkit  own/skills/page-research        -  # دراسة المتصدّرين في جوجل قبل أي صفحة
+skill  site-seo-audit       toolkit  own/skills/site-seo-audit       -  # تدقيق SEO شامل لموقع قائم: تقني، منافسين، كلمات، فهرسة، بالأولوية
 skill  brand-copywriter     toolkit  own/skills/brand-copywriter     -  # كتابة بصوت صاحب الشغل من غير أثر AI
 skill  expert-translation   toolkit  own/skills/expert-translation   -  # ترجمة خبير بالكلمة اللي أهل كل لغة بيدوّروا بيها
 skill  seo-i18n-check       toolkit  own/skills/seo-i18n-check       -  # فحص SEO متعدد اللغات وبوتات الذكاء الاصطناعي
