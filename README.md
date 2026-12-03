@@ -4,8 +4,19 @@
 
 - **[tools.txt](tools.txt)** — قايمة الأدوات: كل أداة في سطر، بمصدرها والنسخة.
 - **[install.sh](install.sh)** — بيثبّت كل اللي في القايمة.
+- **[new-project.sh](new-project.sh)** — بيجهّز أي مشروع جديد بأمر واحد.
+- **[connectors.md](connectors.md)** — الموصّلات والـ MCP والبرامج اللي بتتظبط مرة واحدة.
 - **[own/](own)** — الـ skills والـ agents اللي كتبتها: طريقة شغل وكالة كاملة (فريق مراجعين، مجلس مديرين، فحوص قبل التسليم).
 - **[templates/](templates)** — ملفات تبدأ بيها أي مشروع جديد.
+
+## الخلاصة — أمرين بس
+
+| عايز إيه | الأمر |
+|----------|-------|
+| **جهاز جديد** | `git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit && bash ~/claude-toolkit/install.sh` |
+| **مشروع جديد** (من جوه فولدر المشروع) | `bash ~/claude-toolkit/new-project.sh` |
+
+بعد أي واحد منهم: **اقفل Claude وافتحه تاني**.
 
 ## التثبيت على أي جهاز
 
@@ -65,7 +76,13 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 - **الأدوات اللي بتشتغل لوحدها** (hooks، برامج في الخلفية) بتتعلّم "اختياري" وما بتتثبتش إلا بـ `--with-optional`.
 
 ## مشروع جديد
-انسخ ملفات [templates/](templates) لفولدر المشروع واملاها:
+من جوه فولدر المشروع:
+
+```bash
+bash ~/claude-toolkit/new-project.sh
+```
+
+بيحدّث الجايد من GitHub، ويثبّت أو يحدّث كل الأدوات، وينسخ ملفات [templates/](templates) للمشروع (أي ملف موجود في المشروع ما بيتكتبش فوقه). بعدها املا اللي بين [ ] في الملفات دي:
 - `CLAUDE.md` — قواعد الشغل وبروتوكول الوكالة (بيتحمّل في كل جلسة).
 - `PROJECT_BRIEF.md` — كل الحقائق والقرارات والأسئلة (بيتحدّث بـ `brief-intake`).
 - `ROADMAP.md` — المراحل وإحنا فين.
@@ -74,9 +91,7 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 الـ skills اللي في `own/` بتعتمد على الملفات دي. ولو مشروع عنده نسخة خاصة من skill بنفس الاسم: Claude بيقدّم النسخة العامة اللي في `~/.claude/skills` — فغيّر اسم النسخة الخاصة، أو ثبّت الجايد للمشروع ده بـ `--project`.
 
 ## حاجات بتتظبط باليد
-- **21st:** محتاج مفتاحك من 21st.dev/settings/api-keys — تحطه بنفسك من `/mcp` جوه Claude، أو سطر `export API_KEY_21ST="..."` في `~/.zshenv`.
-- **الموصّلات** (Figma، Vercel، Supabase، GitHub، Semrush…): بتتوصل من إعدادات Claude ← Connectors، بحسابك.
-- **برامج على الجهاز:** Canva، Screaming Frog، Chrome — بتتثبت من مواقعها.
+كلها في [connectors.md](connectors.md): تسجيل دخول 21st، موصّلات حساب Claude (Figma، Vercel، Supabase، Semrush)، إضافة Claude في Chrome، وصلاحيات الماك، والبرامج — كل واحدة مرة واحدة على الجهاز.
 
 ## الأدوات
 

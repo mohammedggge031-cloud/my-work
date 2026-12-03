@@ -10,6 +10,7 @@ description: Add, update or remove a tool (skill, agent, plugin) in the owner's 
 - `install.sh` — بيثبّت كل اللي في القايمة من مصادرها، ويحدّث اللي نسخته اتغيّرت، وما بيلمسش أي حاجة ما ثبّتهاش.
 - `guide.sh` — بيكتب جداول الأدوات في `README.md` من `tools.txt`.
 - `own/` — الـ skills والـ agents المكتوبة لصاحب الجايد.
+- `new-project.sh` — بيجهّز مشروع جديد بأمر واحد، و `connectors.md` — الموصّلات والـ MCP والبرامج.
 
 ## 1. لاقي الجايد على الجهاز
 1. `cat ~/.claude/toolkit-home` — المكان اللي اتثبّت منه آخر مرة.
@@ -26,7 +27,7 @@ description: Add, update or remove a tool (skill, agent, plugin) in the owner's 
 | `.claude-plugin/marketplace.json` | plugin | `plugin <اسم الـ plugin> <owner/repo> <اسم الـ marketplace من الملف> -` |
 | فولدر فيه `SKILL.md` | skill | `skill <الاسم> <owner/repo> <مسار الفولدر> <commit>` |
 | ملف `.md` فيه `name` و `description` في فولدر agents | agent | `agent <الاسم> <owner/repo> <مسار الملف> <commit>` |
-| MCP server، برنامج، أو موصّل في إعدادات Claude | مش بيتثبت بالسكريبت | سطر في قسم "حاجات بتتظبط باليد" في `README.md` بالأمر أو الخطوات بالظبط |
+| MCP server لوحده، برنامج، أو موصّل في إعدادات Claude | مش بيتثبت بالسكريبت | صف في جدوله في `connectors.md` بالأمر أو الخطوات بالظبط — ولو محتاج مفتاح: اسم المتغيّر بس، من غير قيمته |
 
 لو الـ repo فيه skills كتير وصاحب الجايد عايز واحدة أو اتنين: سطر لكل واحدة. لو عايز كله وفيه marketplace: الـ plugin أحسن من نسخ الـ skills واحدة واحدة.
 
