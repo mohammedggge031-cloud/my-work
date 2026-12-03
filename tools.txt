@@ -1,0 +1,104 @@
+# Every tool in this toolkit, one per line. install.sh installs them; guide.sh writes the table
+# in README.md from them. To add a tool, add one line and run both (see README.md).
+#
+#   kind    name    source              where                     version     [optional]  # what it does
+#
+#   kind      plugin, skill or agent
+#   source    the GitHub repository it comes from (owner/repo), or "toolkit" for files kept here
+#   where     plugin: the marketplace name · skill: its folder in the source · agent: its .md file
+#   version   the commit to install (the full 40-character id), so nothing changes without you;
+#             "-" for plugins (their marketplace decides) and for files kept here
+#   optional  only installed with: bash install.sh --with-optional (for tools that run by
+#             themselves: hooks, background programs)
+
+# Plugins
+plugin  frontend-design      anthropics/claude-plugins-official  claude-plugins-official  -  # تصميم واجهات مميزة مش شبه القوالب
+plugin  code-review          anthropics/claude-plugins-official  claude-plugins-official  -  # مراجعة الكود والبحث عن الأخطاء
+plugin  code-simplifier      anthropics/claude-plugins-official  claude-plugins-official  -  # تبسيط الكود من غير ما شغله يتغيّر
+plugin  playwright           anthropics/claude-plugins-official  claude-plugins-official  -  # تجربة المواقع في متصفح حقيقي
+plugin  mcp-server-dev       anthropics/claude-plugins-official  claude-plugins-official  -  # بناء أدوات ربط (MCP)
+plugin  taste-skill          Leonxlnx/taste-skill                taste-skill              -  # ذوق واتجاه فني ضد شكل مواقع الـ AI
+plugin  ui-ux-pro-max        nextlevelbuilder/ui-ux-pro-max-skill  ui-ux-pro-max-skill    -  # أنماط وألوان وخطوط وقواعد UX جاهزة للبحث
+plugin  21st                 21st-dev/claude-code-plugin         21st                     -  # مكتبة مكوّنات 21st.dev (محتاجة مفتاحك)
+plugin  claude-seo           AgriciDaniel/claude-seo             agricidaniel-claude-seo  -  optional  # SEO كامل: 29 skill و 20 agent — بيشغّل hooks حماية وفحص schema مع كل قراءة وتعديل ملف
+plugin  claude-mem           thedotmack/claude-mem               thedotmack               -  optional  # ذاكرة بين الجلسات — بيشغّل hooks وبرنامج في الخلفية
+
+# Skills by Emil Kowalski: motion and interface detail
+skill  emil-design-eng               emilkowalski/skills  skills/emil-design-eng               0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # تلميع الواجهات والتفاصيل اللي بتفرق في الإحساس
+skill  animate                       emilkowalski/skills  skills/animate                       0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # بناء حركة صح من الأول
+skill  animation-performance         emilkowalski/skills  skills/animation-performance         0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # حركة ناعمة من غير تقطيع
+skill  choreograph                   emilkowalski/skills  skills/choreograph                   0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # كذا عنصر بيتحركوا مع بعض كحركة واحدة
+skill  review-animations             emilkowalski/skills  skills/review-animations             0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # مراجعة الحركة الموجودة
+skill  find-animation-opportunities  emilkowalski/skills  skills/find-animation-opportunities  0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # فين الحركة بتفيد وفين ما ينفعش
+skill  gestures                      emilkowalski/skills  skills/gestures                      0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # سحب وسوايب و sheets ماشية مع الصباع
+skill  break-ui                      emilkowalski/skills  skills/break-ui                      0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # اختبار الواجهة بأسوأ بيانات ممكنة
+skill  mobile-native                 emilkowalski/skills  skills/mobile-native                 0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # الموقع يتحس كأنه تطبيق على الموبايل
+skill  learn-taste                   emilkowalski/skills  skills/learn-taste                   0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # يتعلّم ذوقك من أمثلة بتحبها
+skill  prototype                     emilkowalski/skills  skills/prototype                     0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # نماذج سريعة لتجربة فكرة
+skill  pick-ui-library               emilkowalski/skills  skills/pick-ui-library               0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # اختيار مكتبة المكوّنات المناسبة
+
+# Skills from ECC: SEO, testing, security, databases, brand
+skill  seo                  affaan-m/ECC  skills/seo                  d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجعة SEO عامة
+skill  i18n-sync            affaan-m/ECC  skills/i18n-sync            d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مزامنة ملفات الترجمة
+skill  e2e-testing          affaan-m/ECC  skills/e2e-testing          d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # اختبارات من أول لآخر بـ Playwright
+skill  tdd-workflow         affaan-m/ECC  skills/tdd-workflow         d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # الاختبار قبل الكود
+skill  verification-loop    affaan-m/ECC  skills/verification-loop    d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # حلقة تحقق قبل تسليم الشغل
+skill  browser-qa           affaan-m/ECC  skills/browser-qa           d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # فحص الموقع بعد النشر في متصفح
+skill  accessibility        affaan-m/ECC  skills/accessibility        d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # سهولة الوصول (WCAG 2.2)
+skill  react-performance    affaan-m/ECC  skills/react-performance    d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # أداء React و Next.js
+skill  security-review      affaan-m/ECC  skills/security-review      d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجعة أمان
+skill  postgres-patterns    affaan-m/ECC  skills/postgres-patterns    d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # أنماط PostgreSQL
+skill  database-migrations  affaan-m/ECC  skills/database-migrations  d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # تعديل قاعدة البيانات بأمان (migrations)
+skill  click-path-audit     affaan-m/ECC  skills/click-path-audit     d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # تتبّع كل زرار لحد النتيجة النهائية
+skill  production-audit     affaan-m/ECC  skills/production-audit     d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # فحص قبل الإطلاق
+skill  market-research      affaan-m/ECC  skills/market-research      d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # بحث سوق ومنافسين بمصادر
+skill  brand-discovery      affaan-m/ECC  skills/brand-discovery      d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مقابلة لاكتشاف هوية البراند
+skill  brand-voice          affaan-m/ECC  skills/brand-voice          d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # صوت الكتابة من نصوص حقيقية
+
+# Agents from ECC: independent reviewers
+agent  seo-specialist         affaan-m/ECC  agents/seo-specialist.md         d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجع SEO تقني
+agent  e2e-runner             affaan-m/ECC  agents/e2e-runner.md             d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # بيكتب ويشغّل اختبارات من أول لآخر
+agent  a11y-architect         affaan-m/ECC  agents/a11y-architect.md         d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجع سهولة الوصول
+agent  performance-optimizer  affaan-m/ECC  agents/performance-optimizer.md  d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # بيلاقي البطء ويصلّحه
+agent  security-reviewer      affaan-m/ECC  agents/security-reviewer.md      d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجع أمان
+agent  database-reviewer      affaan-m/ECC  agents/database-reviewer.md      d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجع قواعد بيانات (Postgres و Supabase)
+agent  react-reviewer         affaan-m/ECC  agents/react-reviewer.md         d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجع كود React
+agent  typescript-reviewer    affaan-m/ECC  agents/typescript-reviewer.md    d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # مراجع كود TypeScript
+agent  silent-failure-hunter  affaan-m/ECC  agents/silent-failure-hunter.md  d2ef2680594f9a17526a6e1a2e18b3d242c5d17b  # الأخطاء اللي بتعدّي في صمت
+
+# Skills from agentic-awesome-skills: technical SEO, conversion, Next.js
+skill  seo-hreflang                  sickn33/agentic-awesome-skills  skills/seo-hreflang                  560b762c309d6b96315855d7968727d3bca7df20  # فحص hreflang
+skill  nextjs-seo-indexing           sickn33/agentic-awesome-skills  skills/nextjs-seo-indexing           560b762c309d6b96315855d7968727d3bca7df20  # مشاكل الفهرسة في Next.js
+skill  programmatic-seo              sickn33/agentic-awesome-skills  skills/programmatic-seo              560b762c309d6b96315855d7968727d3bca7df20  # صفحات بالجملة من غير محتوى ضعيف
+skill  seo-cannibalization-detector  sickn33/agentic-awesome-skills  skills/seo-cannibalization-detector  560b762c309d6b96315855d7968727d3bca7df20  # صفحتين بيتنافسوا على نفس الكلمة
+skill  schema-markup                 sickn33/agentic-awesome-skills  skills/schema-markup                 560b762c309d6b96315855d7968727d3bca7df20  # البيانات المنظمة (schema)
+skill  seo-drift                     sickn33/agentic-awesome-skills  skills/seo-drift                     560b762c309d6b96315855d7968727d3bca7df20  # رصد التغيير اللي بيضر الـ SEO
+skill  seo-geo                       sickn33/agentic-awesome-skills  skills/seo-geo                       560b762c309d6b96315855d7968727d3bca7df20  # الظهور في إجابات الذكاء الاصطناعي
+skill  i18n-localization             sickn33/agentic-awesome-skills  skills/i18n-localization             560b762c309d6b96315855d7968727d3bca7df20  # تعدد اللغات والـ RTL
+skill  page-cro                      sickn33/agentic-awesome-skills  skills/page-cro                      560b762c309d6b96315855d7968727d3bca7df20  # تحويل الصفحة لعملاء
+skill  form-cro                      sickn33/agentic-awesome-skills  skills/form-cro                      560b762c309d6b96315855d7968727d3bca7df20  # تحسين الفورمات
+skill  nextjs-app-router-patterns    sickn33/agentic-awesome-skills  skills/nextjs-app-router-patterns    560b762c309d6b96315855d7968727d3bca7df20  # أنماط Next.js App Router
+
+# Skill from Vercel
+skill  web-design-guidelines  vercel-labs/agent-skills  skills/web-design-guidelines  1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62  # قواعد واجهات Vercel، بتتجاب من مصدرها وقت المراجعة
+
+# Kept in this toolkit: the agency way of working
+skill  brief-intake         toolkit  own/skills/brief-intake         -  # تسجيل كل معلومة من صاحب الشغل في ملف المشروع
+skill  review-board         toolkit  own/skills/review-board         -  # مجلس 4 مديرين: يتعمل ولا لأ، يتسلّم ولا لأ
+skill  agency-review        toolkit  own/skills/agency-review        -  # الوكالة كلها تنتقد الشغل بعد التنفيذ وتحسّنه
+skill  page-research        toolkit  own/skills/page-research        -  # دراسة المتصدّرين في جوجل قبل أي صفحة
+skill  brand-copywriter     toolkit  own/skills/brand-copywriter     -  # كتابة بصوت صاحب الشغل من غير أثر AI
+skill  expert-translation   toolkit  own/skills/expert-translation   -  # ترجمة خبير بالكلمة اللي أهل كل لغة بيدوّروا بيها
+skill  seo-i18n-check       toolkit  own/skills/seo-i18n-check       -  # فحص SEO متعدد اللغات وبوتات الذكاء الاصطناعي
+skill  done-check           toolkit  own/skills/done-check           -  # تعريف "خلصت" بالدليل
+skill  design-standard      toolkit  own/skills/design-standard      -  # معيار ضد شكل تصميم الـ AI
+skill  editorial-standard   toolkit  own/skills/editorial-standard   -  # دقة ومصادر وكتابة بشرية قبل أي نشر
+skill  my-toolkit           toolkit  own/skills/my-toolkit           -  # إضافة وتحديث وحذف أدوات الجايد ده
+agent  brief-compliance-reviewer  toolkit  own/agents/brief-compliance-reviewer.md  -  # بيطابق الشغل على كل اللي صاحب الشغل طلبه
+agent  ux-reviewer                toolkit  own/agents/ux-reviewer.md                -  # بيجرّب الصفحة بإيده كزائر حقيقي
+agent  brand-design-reviewer      toolkit  own/agents/brand-design-reviewer.md      -  # الهوية والحرفة وأي شكل AI
+agent  ui-system-reviewer         toolkit  own/agents/ui-system-reviewer.md         -  # الـ design system وكل المقاسات والـ RTL
+agent  seo-geo-reviewer           toolkit  own/agents/seo-geo-reviewer.md           -  # استراتيجية الـ SEO والتقني وإجابات الذكاء الاصطناعي
+agent  content-reviewer           toolkit  own/agents/content-reviewer.md           -  # الصوت وأثر الـ AI والتفرّد والحقائق المؤكدة
+agent  translation-reviewer       toolkit  own/agents/translation-reviewer.md       -  # بيراجع كل ترجمة على أصلها
+agent  qa-cro-reviewer            toolkit  own/agents/qa-cro-reviewer.md            -  # بيثبت إن الشغل شغال من أوله لآخره ومعاه مسار التحويل
