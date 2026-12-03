@@ -6,6 +6,7 @@
 - **[install.sh](install.sh)** — بيثبّت كل اللي في القايمة.
 - **[new-project.sh](new-project.sh)** — بيجهّز أي مشروع جديد بأمر واحد.
 - **[connectors.md](connectors.md)** — الموصّلات والـ MCP والبرامج اللي بتتظبط مرة واحدة.
+- **[sources.md](sources.md)** — كل المصادر الأصلية بنسخها، ولينك "إيه الجديد" لكل مصدر — للتحديث.
 - **[own/](own)** — الـ skills والـ agents اللي كتبتها: طريقة شغل وكالة كاملة (فريق مراجعين، مجلس مديرين، فحوص قبل التسليم).
 - **[templates/](templates)** — ملفات تبدأ بيها أي مشروع جديد.
 
@@ -65,7 +66,7 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 4. `git add -A && git commit -m "Add <name>" && git push`
 
 ## تحديث أو حذف أداة
-- **تحديث:** غيّر النسخة (الـ commit) في سطرها، وشغّل `bash install.sh` — بيحدّثها لوحده. أو قول لـ Claude: "حدّث [الأداة] في الجايد".
+- **تحديث:** قول لـ Claude "شوف التحديثات في الجايد بتاعي"، أو افتح [sources.md](sources.md) وشوف كل مصدر اتغيّر فيه إيه. باليد: غيّر النسخة (الـ commit) في سطورها، وشغّل `bash guide.sh` و `bash install.sh` — بيحدّثها لوحده.
 - **حذف:** شيل سطرها و `bash guide.sh`. السكريبت ما بيمسحش حاجة من الجهاز لوحده: امسح فولدرها من `~/.claude/skills` أو ملفها من `~/.claude/agents`، والـ plugin من `/plugin` جوه Claude.
 
 ## القواعد
