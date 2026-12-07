@@ -56,7 +56,7 @@
 |--------|---------------|------|
 | Remotion 4.0.548 | مكتبة npm جوه مشروع الفيديو، ورخصتها بتتحدد حسب حجم الشركة | `npx create-video@4.0.548` أو `npm i remotion@4.0.548` جوه المشروع |
 | HyperFrames CLI 0.10.17 | بيعمل مشروع فيديو جوه الفولدر | `npx hyperframes@0.10.17 init <اسم>` |
-| Astryx (`@astryxdesign/cli`) + skill `astryx` | design system خاص بمشروع واحد | `bash install.sh --project /path --with-optional`، وبعدها `npx @astryxdesign/cli` جوه المشروع |
+| Astryx (`@astryxdesign/cli`) + skill `astryx` | design system خاص بمشروع واحد | `bash install.sh --project /path --with astryx`، وبعدها `npx @astryxdesign/cli` جوه المشروع |
 
 **My Islam Academy:** فيه من قبل `taste-skill` و `ui-ux-pro-max` و `21st` على مستوى المشروع، وفضلوا زي ما هم. **ما اتضافلوش أي حاجة جديدة**، لأن:
 - قاعدة المشروع 7 بتمنع أي صورة أو فيديو أو أيقونة معمولة بالـ AI. فالـ skills دي ممنوعة فيه: كل الـ skills اللي من Drive، وتوليد الصور في `hallmark`، و `banana-claude`.
@@ -70,12 +70,15 @@
 
 | الأداة | بتعمل إيه لوحدها | للتثبيت |
 |--------|------------------|---------|
-| `ponytail` | hooks بتشتغل مع أدوات Claude | `bash install.sh --with-optional` |
-| `impeccable` | hooks بتشتغل مع أدوات Claude | نفسه |
-| `napkin` | بيكتب `.claude/napkin.md` في كل جلسة | نفسه |
-| `astryx` | design system لمشروع واحد | `--project` + `--with-optional` |
-| `claude-seo` | hooks حماية وفحص schema مع كل قراءة وتعديل ملف | `--with-optional` |
-| `banana-claude` | صور AI بمفتاح Gemini مدفوع | `--with-optional` (ممنوع في My Islam Academy) |
+| `claude-mem` | ذاكرة بين الجلسات: worker في الخلفية و hooks. **متثبّت على الماك ده** | `bash bootstrap.sh --with claude-mem` |
+| `ponytail` | hooks بتشتغل مع أدوات Claude | `--with ponytail` |
+| `impeccable` | hooks بتشتغل مع أدوات Claude | `--with impeccable` |
+| `napkin` | بيكتب `.claude/napkin.md` في كل جلسة | `--with napkin` |
+| `astryx` | design system لمشروع واحد | `bash install.sh --project /path --with astryx` |
+| `claude-seo` | hooks حماية وفحص schema مع كل قراءة وتعديل ملف | `--with claude-seo` |
+| `banana-claude` | صور AI بمفتاح Gemini مدفوع | `--with banana-claude` (ممنوع في My Islam Academy) |
+
+`--with` بياخد اسم أداة اختيارية أو أكتر (`--with claude-mem,napkin`)، ويثبّت دول بس. و `--with-optional` بيثبّتهم كلهم. واسم غلط بيوقف التثبيت ويعرض الأسماء الصح.
 
 ## 5. ما اتثبّتش، وليه
 

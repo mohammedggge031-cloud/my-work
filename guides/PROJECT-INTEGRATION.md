@@ -38,9 +38,8 @@ skills الـ Drive بتشتغل في فولدر `projects/` جوه المشرو
 ## مشروع بيستخدم Astryx
 
 ```bash
-bash ~/claude-toolkit/install.sh --project /path/to/project --with-optional
+bash ~/claude-toolkit/install.sh --project /path/to/project --with astryx
 ```
 
-- الأمر ده بيثبّت في المشروع ده بس كل الأدوات المتعلّمة اختياري. يعني `astryx` ومعاها `napkin` و `ponytail` و `impeccable` و `claude-seo` و `banana-claude`.
-- **بعد التثبيت:** اقفل في إعدادات المشروع (`.claude/settings.json` ← `enabledPlugins`) أي plugin مش عايزه هناك.
+- الأمر ده بيثبّت `astryx` في المشروع ده بس، من غير باقي الأدوات الاختيارية.
 - **بعدها:** `npx @astryxdesign/cli` جوه المشروع.

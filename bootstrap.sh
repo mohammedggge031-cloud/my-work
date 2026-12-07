@@ -5,6 +5,7 @@
 #   bash bootstrap.sh                  skills, agents, plugins, Drive skills, command-line tools
 #   bash bootstrap.sh --with-optional  also the tools that run by themselves (hooks): read
 #                                      INSTALLATION-REPORT.md first, each one is explained there
+#   bash bootstrap.sh --with claude-mem  only the optional tools named (comma-separated)
 #   bash bootstrap.sh --no-cli         without the command-line tools (FFmpeg, Whisper, yt-dlp)
 #   bash bootstrap.sh --offline        from the archived copies in archives/vendor, no download;
 #                                      Drive skills only if their files are in archives/local
@@ -17,13 +18,20 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 OPTIONAL=""
 CLI=1
 OFFLINE=""
-for arg in "$@"; do
+while [ $# -gt 0 ]; do
+  arg="$1"
   case "$arg" in
-    --with-optional) OPTIONAL=--with-optional ;;
+    --with-optional) OPTIONAL="$OPTIONAL --with-optional" ;;
+    --with)
+      [ -n "${2:-}" ] || { echo "--with needs the names of optional tools, e.g. --with claude-mem"; exit 1; }
+      OPTIONAL="$OPTIONAL --with $2"
+      shift
+      ;;
     --no-cli) CLI=0 ;;
     --offline) OFFLINE=--offline CLI=0 ;;
     *) echo "Unknown option: $arg (the options are at the top of bootstrap.sh)"; exit 1 ;;
   esac
+  shift
 done
 
 echo "== Checking this computer"

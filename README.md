@@ -57,7 +57,8 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 |-------|-----------|
 | `bash install.sh` | لكل المشاريع على الجهاز (`~/.claude`) |
 | `bash install.sh --project /path/to/project` | لمشروع واحد بس (`/path/to/project/.claude`) |
-| `bash install.sh --with-optional` | ومعاها الأدوات المتعلّمة "اختياري" (بتشتغل لوحدها — اقرا وصفها الأول) |
+| `bash install.sh --with claude-mem` | ومعاها أداة اختيارية واحدة أو أكتر بالاسم (`--with claude-mem,napkin`)، والباقي يفضل مقفول |
+| `bash install.sh --with-optional` | ومعاها كل الأدوات المتعلّمة "اختياري" (بتشتغل لوحدها — اقرا وصفها الأول) |
 | `bash install.sh --no-plugins` | الـ skills والـ agents بس |
 | `bash install.sh --offline` | من النسخ اللي في `archives/vendor` من غير تنزيل (كل نسخة بتتطابق بالـ sha256 الأول) |
 
@@ -86,7 +87,7 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 - **الأدوات الخارجية بتتنزل من مصدرها وقت التثبيت**، فرخصتها وأصلها محفوظين. ونسخة احتياطية من اللي رخصته بتسمح بس بتتحفظ في `archives/vendor` (بملف رخصتها) للتثبيت من غير إنترنت. واللي من غير رخصة (زي ملفات Drive) بيتحفظ لينكه والـ sha256 بتاعه بس.
 - **كل أداة مثبّتة على commit محدد**، فمفيش حاجة بتتغيّر من غير ما تعرف.
 - **قبل إضافة أي أداة:** الرخصة، النشاط، وقراءة ملفاتها كلها.
-- **الأدوات اللي بتشتغل لوحدها** (hooks، برامج في الخلفية) بتتعلّم "اختياري" وما بتتثبتش إلا بـ `--with-optional`.
+- **الأدوات اللي بتشتغل لوحدها** (hooks، برامج في الخلفية) بتتعلّم "اختياري" وما بتتثبتش إلا بـ `--with <اسمها>` أو `--with-optional`.
 
 ## مشروع جديد
 من جوه فولدر المشروع:

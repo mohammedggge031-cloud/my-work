@@ -21,7 +21,8 @@ bash ~/claude-toolkit/bootstrap.sh
 
 | الاختيار | بيعمل إيه |
 |----------|-----------|
-| `--with-optional` | ومعاها الأدوات اللي بتشتغل لوحدها (hooks). اقرا [INSTALLATION-REPORT.md](../INSTALLATION-REPORT.md) القسم 4 الأول |
+| `--with claude-mem` | ومعاها أداة اختيارية واحدة أو أكتر بالاسم (`--with claude-mem,napkin`). الأسماء والسبب في [INSTALLATION-REPORT.md](../INSTALLATION-REPORT.md) القسم 4 |
+| `--with-optional` | ومعاها كل الأدوات اللي بتشتغل لوحدها (hooks) |
 | `--no-cli` | من غير FFmpeg و Whisper و yt-dlp |
 | `--offline` | من غير إنترنت، من النسخ المتأرشفة (تحت) |
 

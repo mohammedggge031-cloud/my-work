@@ -1,0 +1,8 @@
+bash bootstrap.sh --with claude-mem --no-cli, in a throw-away HOME
+claude-mem installed: True
+ponytail installed: False
+impeccable installed: False
+claude-seo installed: False
+banana-claude installed: False
+napkin skill: False | astryx skill: False
+wrong name (--with claude-memm): stops with exit 1 and lists the optional names

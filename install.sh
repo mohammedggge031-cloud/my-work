@@ -4,6 +4,7 @@
 #   bash install.sh                     for every project on this computer (~/.claude)
 #   bash install.sh --project /path     for one project only (/path/.claude)
 #   bash install.sh --with-optional     also the tools marked "optional" in tools.txt
+#   bash install.sh --with claude-mem   only the optional tools named (comma-separated, or --with again)
 #   bash install.sh --no-plugins        skills and agents only
 #   bash install.sh --offline           from the copies in archives/vendor, with no download
 #
@@ -16,6 +17,7 @@ DEST="$HOME/.claude"
 SCOPE=user
 RUN_IN="$HOME"
 OPTIONAL=0
+WITH="," # optional tools asked for by name, between commas
 PLUGINS=1
 OFFLINE=0
 VENDOR="$HERE/archives/vendor"
@@ -29,6 +31,11 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     --with-optional) OPTIONAL=1 ;;
+    --with)
+      [ -n "${2:-}" ] && [ "${2#--}" = "$2" ] || { echo "--with needs the names of optional tools, e.g. --with claude-mem"; exit 1; }
+      WITH="$WITH$(echo "$2" | tr -d ' '),"
+      shift
+      ;;
     --no-plugins) PLUGINS=0 ;;
     --offline) OFFLINE=1 ;;
     *) echo "Unknown option: $1 (the options are at the top of install.sh)"; exit 1 ;;
@@ -59,6 +66,14 @@ awk -v out="$TMP/list" '
   { print $1, $2, $3, $4, $5, flag > out }
   END { exit bad }
 ' "$HERE/tools.txt" || exit 1
+
+for name in $(echo "$WITH" | tr ',' ' '); do # every name asked for must be an optional tool in the list
+  awk -v n="$name" '$2 == n && $6 == "optional" { found = 1 } END { exit !found }' "$TMP/list" || {
+    echo "--with $name: there is no optional tool by that name in tools.txt. The optional ones are:"
+    awk '$6 == "optional" { print "  " $2 }' "$TMP/list"
+    exit 1
+  }
+done
 
 STATE="$DEST/toolkit-installed.txt" # what this script installed: kind name stamp
 mkdir -p "$DEST/skills" "$DEST/agents"
@@ -110,7 +125,7 @@ echo "Skills and agents -> $DEST"
 : >"$TMP/todo"
 while read -r kind name source where version flag; do
   [ "$kind" = plugin ] && continue
-  if [ "$flag" = optional ] && [ "$OPTIONAL" = 0 ]; then
+  if [ "$flag" = optional ] && [ "$OPTIONAL" = 0 ] && [ "${WITH#*,$name,}" = "$WITH" ]; then
     skipped=$((skipped + 1))
     continue
   fi
@@ -175,7 +190,8 @@ for group in $(cut -d' ' -f1,2 "$TMP/todo" | sort -u | tr ' ' '@'); do
 done
 
 if [ "$PLUGINS" = 1 ]; then
-  awk -v opt="$OPTIONAL" '$1 == "plugin" && ($6 != "optional" || opt == 1) { print $3, $4, $2 }' \
+  awk -v opt="$OPTIONAL" -v with="$WITH" \
+    '$1 == "plugin" && ($6 != "optional" || opt == 1 || index(with, "," $2 ",")) { print $3, $4, $2 }' \
     "$TMP/list" >"$TMP/plugins"
   echo "Plugins -> $DEST/settings.json"
   if [ "$OFFLINE" = 1 ]; then # each plugin's source unpacked into a folder that serves as its marketplace
