@@ -23,6 +23,18 @@ plugin  21st                 21st-dev/claude-code-plugin         21st           
 plugin  claude-seo           AgriciDaniel/claude-seo             agricidaniel-claude-seo  -  optional  # SEO كامل: 29 skill و 20 agent — بيشغّل hooks حماية وفحص schema مع كل قراءة وتعديل ملف
 plugin  claude-mem           thedotmack/claude-mem               thedotmack               -  optional  # ذاكرة بين الجلسات — بيشغّل hooks وبرنامج في الخلفية
 plugin  banana-claude        AgriciDaniel/banana-claude          banana-claude-marketplace  -  optional  # صور بالـ AI من Gemini (توليد وتعديل) — بيشغّل سيرفر MCP بـ Python ومحتاج مفتاح Gemini مدفوع؛ ما يتستخدمش في مشروع قاعدته "ولا صورة AI"
+plugin  marketing-skills     coreyhaines31/marketingskills       marketingskills          -  # 53 skill تسويق: CRO وكوبي و SEO وتحليلات وتسعير، ومنها marketing-council (مجلس خبراء تسويق)
+plugin  founder-skill        Jakeschincariol/founder-skill       founder-skill            -  # 11 skill بتختبر فكرة بيزنس قبل الإطلاق: تسعير، منافسين، مجلس مستشارين
+plugin  youtube-agent        Jakeschincariol/youtube-agent-skill youtube-agent-skill      -  # 11 skill لقناة يوتيوب: السكريبت والهوك، العنوان والصورة، الفصول، الاحتفاظ بالمشاهد
+plugin  linkedin-agent       Jakeschincariol/linkedin-agent-skill linkedin-agent-skill    -  # 11 skill لحساب لينكدإن: البوستات والتعليقات والردود وتقييم البروفايل
+plugin  instagram-agent      Jakeschincariol/instagram-agent-skill instagram-agent-skill  -  # 13 skill لحساب إنستجرام: الريلز والكاروسيل والكابشن والبروفايل والريلز الناجحة في النيش
+plugin  unslop               heydamir/unslop                     heydamir                 -  # بيشيل شكل الـ AI من واجهة موجودة (gradients و glow و emoji)
+plugin  hallmark             nutlope/hallmark                    hallmark                 -  # بيبني صفحات ضد شكل الـ AI من 50 ثيم؛ توليد الصور فيه بمفتاح Together وممنوع في مشروع قاعدته "ولا صورة AI"
+plugin  floorplan            haydenschmitty/floorplan            floorplan                -  # خريطة تفاعلية لكود أي مشروع: الأجزاء والملفات والطلبات وإزاي بيتوصلوا
+plugin  mattpocock-skills    mattpocock/skills                   mattpocock               -  # 27 skill هندسة: TDD، تشخيص الـ bugs، specs وتذاكر، مراجعة كود
+plugin  hyperframes          heygen-com/hyperframes              hyperframes              -  # فيديو من HTML بالكود (محتاج ffmpeg و Chrome)؛ النشر على HeyGen بحساب بس
+plugin  ponytail             DietrichGebert/ponytail             ponytail                 -  optional  # بيخلّي الكود أقصر — hooks بتشتغل مع بداية كل جلسة وكل رسالة وكل subagent
+plugin  impeccable           pbakaus/impeccable                  impeccable               -  optional  # تدقيق ونقد الواجهات — hooks بتشتغل مع بداية الجلسة وبعد كل Edit/Write وفي آخرها
 
 # Skills by Emil Kowalski: motion and interface detail
 skill  emil-design-eng               emilkowalski/skills  skills/emil-design-eng               0f2e23b32bb1265e84cff8d3e75785fec953fb1b  # تلميع الواجهات والتفاصيل اللي بتفرق في الإحساس
@@ -82,6 +94,14 @@ skill  nextjs-app-router-patterns    sickn33/agentic-awesome-skills  skills/next
 
 # Skill from Vercel
 skill  web-design-guidelines  vercel-labs/agent-skills  skills/web-design-guidelines  1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62  # قواعد واجهات Vercel، بتتجاب من مصدرها وقت المراجعة
+
+# Skills from single repositories: security, figures, design systems
+skill   security-audit       cloudflare/security-audit-skill     skills/security-audit    c1c8a8c1471069fb0e188eeaff69b8e8db6564a8  # تدقيق أمني لكود بفريق agents معزولين (الـ skill اللي بدأ بيها نظام Cloudflare)
+skill   anatomy              wheresryan22/anatomy                .                        1482e8469b0a9e0d8cc18ea2740a01423d29ae80  # يشرح فكرة تقنية كجسم isometric تفاعلي بأجزاء دقيقة (محتاج Node و Chrome)
+skill   hairline-create      lucasmarkes/hairline                skills/hairline-create   034f4bf9902c6adcf3cf39d82f85e6010cb4e094  # رسم توضيحي تفاعلي من فكرة، في ملف HTML واحد
+skill   hairline-adopt       lucasmarkes/hairline                skills/hairline-adopt    034f4bf9902c6adcf3cf39d82f85e6010cb4e094  # يحوّل SVG عندك لرسم تفاعلي بنفس قواعد hairline
+skill   napkin               blader/napkin                       .                        27fa60a895de4383b26a539136bc983155cb979c  optional  # بيشتغل في كل جلسة لوحده وبيكتب .claude/napkin.md جوه كل مشروع
+skill   astryx               meta/astryx                         plugins/astryx/skills/astryx 08c80908b90bec71353fd87a674721680fe4682a  optional  # design system من Meta: لمشروع بيستخدمه بس (bash install.sh --project)، عشان ما يدخلش على هوية مشروع تاني
 
 # Kept in this toolkit: the agency way of working
 skill  brief-intake         toolkit  own/skills/brief-intake         -  # تسجيل كل معلومة من صاحب الشغل في ملف المشروع

@@ -1,0 +1,17 @@
+# Copies of files whose license does not let this public repository share them (see archives/README.md)
+archives/local/
+# Credentials and private settings never go in this repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+settings.local.json
+.claude/settings.local.json
+# Test runs and caches
+tests/out/
+.DS_Store
+node_modules/
+__pycache__/
