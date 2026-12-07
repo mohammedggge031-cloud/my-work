@@ -1,0 +1,21 @@
+# Skills that are only published as Google Drive files. drive-skills.sh installs them.
+# They carry no license, so this public repository keeps only the link and the checksum, never
+# the files: drive-skills.sh downloads each file from its owner's Drive link, checks it is the
+# same file that was reviewed (sha256), and installs the skill folder from inside it.
+# A file its owner changed fails the check on purpose: review the new file, then put its sha256 here.
+#
+# name | Drive file id | sha256 of the file | the skill folder inside the zip (a!b = folder b inside zip a) | what it does
+rank|1t7WKRqkngcowmqN6-3pUYFvV_aLW95KD|ad060a7470d5b0ac5081c793b2ce700bfd52898a388efa87392da3391185f827|rank|audits how Google and AI answers see a local business site, and drafts the fixes
+motion-design|1-iPcczzGRrGcd780qzMM_boUNpZgCgJX|5035b0962666c890ac487a40d430be45013ba9776f1cad73467fc5a079cdf462|motion-design-prompts/skills/motion-design|prompts for a paper-cut stop-motion video from one image, for any image and video model
+3d-animation|1DqX2yWsO54SUdky0Yy1O7pLtpsQKuzO_|611c34b5b86189019ec857743092355dff86db4704ab393a8075c223b99d60fa|3D Animations/.claude/skills/3d-animation|a 3D animated short: script, scene plan, image and video prompts, local narration (edge-tts), ffmpeg cut
+cartoon-episodes|1r6pYeHjQAIaF3qX7Dh_imPyMTGizY3p-|c509609cb45d6b001f60aefe48ebbc54bb8f88de3830db15231ed21a2a3663b6|Cartoon Episodes/.claude/skills/cartoon-episodes|a cartoon episode with a fixed cast: show bible, asset prompts, one prompt per scene, ffmpeg assembly
+documentary|1ui_ooGVXscGFQ_6hllbEN7kIB9b9ENiY|eb151f0d39fdf46b80f04ec3a2e5fdaee1647eb6478bb7d86b9d7913f0f9325d|documentary-skill/.claude/skills/documentary|a cinematic 3D documentary blueprint: timeline, scene packs, asset prompts, narration
+commercial-pipeline|1l19w3fFL5hbJca6CZWEQ07P6uVHo9eXT|1e376cb2d6a62a75de4189867b44a636c5464e2e97030bf9c6d434764c0323ba|Commercial Pipeline/.claude/skills/commercial-pipeline|a short AI commercial: reference assets, multi-shot video prompt, fixes between generations
+claymation|1b0vKiPaI-gKGc9Jqaj8NO4BhEBNUBNxW|b6c2abcfd020a30df4c039788614a78940aaccdd39ea43c117c32d1d670cfc00|Creative_Formats_Claude/.claude/skills/claymation|claymation style: image and video prompts in four clay sub-styles
+paper-animation|1b0vKiPaI-gKGc9Jqaj8NO4BhEBNUBNxW|b6c2abcfd020a30df4c039788614a78940aaccdd39ea43c117c32d1d670cfc00|Creative_Formats_Claude/.claude/skills/paper-animation|paper-animation style: image and video prompts in five paper sub-styles
+skeleton-ads|1b0vKiPaI-gKGc9Jqaj8NO4BhEBNUBNxW|b6c2abcfd020a30df4c039788614a78940aaccdd39ea43c117c32d1d670cfc00|Creative_Formats_Claude/.claude/skills/skeleton-ads|a "what happens if you..." skeleton ad for a product
+song-style-ad|1b0vKiPaI-gKGc9Jqaj8NO4BhEBNUBNxW|b6c2abcfd020a30df4c039788614a78940aaccdd39ea43c117c32d1d670cfc00|Creative_Formats_Claude/.claude/skills/song-style-ad|a song-style ad: lyrics, style prompt, storyboard
+talking-object|1b0vKiPaI-gKGc9Jqaj8NO4BhEBNUBNxW|b6c2abcfd020a30df4c039788614a78940aaccdd39ea43c117c32d1d670cfc00|Creative_Formats_Claude/.claude/skills/talking-object|an animated talking-character ad
+arabian-motion-video-director|1sfAzWbYYfz7DqM5Wf2oxT7s6bGpNfm0-|889cc931cfcb3346f51a2d7d4560d267421de5eb694563ab1dd59ecc0b2ecf30|Skills/arabian-motion-video-director.zip!arabian-motion-video-director|code-rendered motion video and Arabic RTL reels on this computer (Canvas, SVG, Three.js, GSAP, ffmpeg)
+animation-director|1sfAzWbYYfz7DqM5Wf2oxT7s6bGpNfm0-|889cc931cfcb3346f51a2d7d4560d267421de5eb694563ab1dd59ecc0b2ecf30|Skills/animation-director.zip!animation-director|camera moves, scene animation and body language for an existing animated reel
+character-visual-director|1sfAzWbYYfz7DqM5Wf2oxT7s6bGpNfm0-|889cc931cfcb3346f51a2d7d4560d267421de5eb694563ab1dd59ecc0b2ecf30|Skills/character-visual-director.zip!character-visual-director|wardrobe, poses and visual states for a code-drawn character

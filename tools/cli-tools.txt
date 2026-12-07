@@ -1,0 +1,13 @@
+# Command-line tools the skills call. installers/cli-tools.sh installs them; a tool already on this
+# computer (from Homebrew, say) is kept and not installed a second time.
+#
+# name | version | how | source | license | why
+pkgconf|3.0.7.post0|uv tool|https://pypi.org/project/pkgconf/|ISC|lets the FFmpeg build find x264
+yt-dlp|2026.12.6|uv tool|https://github.com/yt-dlp/yt-dlp|Unlicense|downloads audio and video from sites; reads titles and subtitles
+openai-whisper|20250625|uv tool (Python 3.12)|https://github.com/openai/whisper|MIT|speech to text on this computer; models download on first use to ~/.cache/whisper
+x264|b35605ace3ddf7c1a5d67a2eb553f034aef41d55|built from source|https://code.videolan.org/videolan/x264|GPL-2.0-or-later|the H.264 encoder (libx264) the video skills use
+ffmpeg|n8.1.4 c76d21d928d5f6e10e3c7c896ce0c29681baacff|built from source, --enable-gpl --enable-libx264|https://github.com/FFmpeg/FFmpeg|GPL-2.0-or-later (because of libx264)|cuts, joins and encodes audio and video; HyperFrames, Whisper and the Drive video skills need it
+# Per project, through npx (not installed for the whole computer):
+remotion|4.0.548|npx in the video project|https://github.com/remotion-dev/remotion|Remotion License: free up to 3 people, a company license above that|videos written as React components
+hyperframes|0.10.17|npx in the video project|https://github.com/heygen-com/hyperframes|Apache-2.0|videos written as HTML; its skills come with the hyperframes plugin
+@astryxdesign/cli|latest|npx in a project that uses Astryx|https://github.com/meta/astryx|MIT|Meta's design system; its skill is optional in tools.txt
