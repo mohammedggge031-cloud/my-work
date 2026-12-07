@@ -10,12 +10,22 @@
 - **[own/](own)** — الـ skills والـ agents اللي كتبتها: طريقة شغل وكالة كاملة (فريق مراجعين، مجلس مديرين، فحوص قبل التسليم).
 - **[templates/](templates)** — ملفات تبدأ بيها أي مشروع جديد.
 - **[playbook.md](playbook.md)** — الخطوات اللي بنمشي بيها في أي مشروع موقع بالترتيب، والدروس اللي اتعلمناها.
+- **[bootstrap.sh](bootstrap.sh)** — أمر واحد لجهاز جديد: الأدوات كلها، وskills الـ Drive، وبرامج سطر الأوامر (FFmpeg و Whisper و yt-dlp)، مع نسخة احتياطية من إعداداتك قبلها.
+- **[installers/](installers)** — مثبّت skills الـ Drive (باللينك والـ sha256) ومثبّت برامج سطر الأوامر.
+- **[archives/](archives/README.md)** — نسخة من كل مصدر رخصته بتسمح، للتثبيت من غير إنترنت.
+- **[tests/](tests)** — اختبارات حقيقية لكل أداة فيها سكريبت، واختبار استرجاع كامل في HOME مؤقت.
+
+**التقارير:** [INVENTORY.md](INVENTORY.md) (كل مصدر وحالته) · [INSTALLATION-REPORT.md](INSTALLATION-REPORT.md) · [TEST-REPORT.md](TEST-REPORT.md) · [LICENSES.md](LICENSES.md) · [SECURITY.md](SECURITY.md) · [documents/](documents/README.md)
+
+**الأدلة:** [الاسترجاع](guides/RESTORE.md) · [الإعدادات والمفاتيح](guides/CONFIGURATION.md) · [التوافق](guides/COMPATIBILITY.md) · [الاعتماديات](guides/DEPENDENCIES.md) · [الصيانة](guides/MAINTENANCE.md) · [أنهي أداة لأنهي مشروع](guides/PROJECT-INTEGRATION.md)
 
 ## الخلاصة — أمرين بس
 
 | عايز إيه | الأمر |
 |----------|-------|
 | **جهاز جديد** | `git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit && bash ~/claude-toolkit/install.sh` |
+| **جهاز جديد بكل حاجة** (skills الـ Drive وبرامج الفيديو) | `git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit && bash ~/claude-toolkit/bootstrap.sh` |
+| **من غير إنترنت** | `bash ~/claude-toolkit/bootstrap.sh --offline` |
 | **مشروع جديد** (من جوه فولدر المشروع) | `bash ~/claude-toolkit/new-project.sh` |
 
 بعد أي واحد منهم: **اقفل Claude وافتحه تاني**.
@@ -49,6 +59,7 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 | `bash install.sh --project /path/to/project` | لمشروع واحد بس (`/path/to/project/.claude`) |
 | `bash install.sh --with-optional` | ومعاها الأدوات المتعلّمة "اختياري" (بتشتغل لوحدها — اقرا وصفها الأول) |
 | `bash install.sh --no-plugins` | الـ skills والـ agents بس |
+| `bash install.sh --offline` | من النسخ اللي في `archives/vendor` من غير تنزيل (كل نسخة بتتطابق بالـ sha256 الأول) |
 
 السكريبت آمن يتشغّل كذا مرة: بيثبّت الجديد، ويحدّث اللي نسخته اتغيّرت في القايمة، و**ما بيلمسش أي skill أو agent ما ثبّتهوش هو** (بيقول عليها "kept"). اللي ثبّته متسجّل في `~/.claude/toolkit-installed.txt`.
 
@@ -72,7 +83,7 @@ git clone https://github.com/mohammedggge031-cloud/my-work.git ~/claude-toolkit 
 
 ## القواعد
 - **الـ repo ده عام:** ولا مفتاح ولا كلمة سر ولا token ولا بيانات عميل أو مشروع خاص تتحط فيه — أبدًا.
-- **الأدوات الخارجية ما بتتنسخش هنا** — بتتنزل من مصدرها وقت التثبيت، فرخصتها وأصلها محفوظين.
+- **الأدوات الخارجية بتتنزل من مصدرها وقت التثبيت**، فرخصتها وأصلها محفوظين. ونسخة احتياطية من اللي رخصته بتسمح بس بتتحفظ في `archives/vendor` (بملف رخصتها) للتثبيت من غير إنترنت. واللي من غير رخصة (زي ملفات Drive) بيتحفظ لينكه والـ sha256 بتاعه بس.
 - **كل أداة مثبّتة على commit محدد**، فمفيش حاجة بتتغيّر من غير ما تعرف.
 - **قبل إضافة أي أداة:** الرخصة، النشاط، وقراءة ملفاتها كلها.
 - **الأدوات اللي بتشتغل لوحدها** (hooks، برامج في الخلفية) بتتعلّم "اختياري" وما بتتثبتش إلا بـ `--with-optional`.
@@ -101,7 +112,7 @@ bash ~/claude-toolkit/new-project.sh
 ## الأدوات
 
 <!-- tools:start -->
-### Plugins (11)
+### Plugins (23)
 
 | الـ Plugin | بتعمل إيه | المصدر |
 |---|---|---|
@@ -116,8 +127,20 @@ bash ~/claude-toolkit/new-project.sh
 | `claude-seo` (اختياري) | SEO كامل: 29 skill و 20 agent — بيشغّل hooks حماية وفحص schema مع كل قراءة وتعديل ملف | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) |
 | `claude-mem` (اختياري) | ذاكرة بين الجلسات — بيشغّل hooks وبرنامج في الخلفية | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
 | `banana-claude` (اختياري) | صور بالـ AI من Gemini (توليد وتعديل) — بيشغّل سيرفر MCP بـ Python ومحتاج مفتاح Gemini مدفوع؛ ما يتستخدمش في مشروع قاعدته "ولا صورة AI" | [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude) |
+| `marketing-skills` | 53 skill تسويق: CRO وكوبي و SEO وتحليلات وتسعير، ومنها marketing-council (مجلس خبراء تسويق) | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
+| `founder-skill` | 11 skill بتختبر فكرة بيزنس قبل الإطلاق: تسعير، منافسين، مجلس مستشارين | [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) |
+| `youtube-agent` | 11 skill لقناة يوتيوب: السكريبت والهوك، العنوان والصورة، الفصول، الاحتفاظ بالمشاهد | [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) |
+| `linkedin-agent` | 11 skill لحساب لينكدإن: البوستات والتعليقات والردود وتقييم البروفايل | [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) |
+| `instagram-agent` | 13 skill لحساب إنستجرام: الريلز والكاروسيل والكابشن والبروفايل والريلز الناجحة في النيش | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) |
+| `unslop` | بيشيل شكل الـ AI من واجهة موجودة (gradients و glow و emoji) | [heydamir/unslop](https://github.com/heydamir/unslop) |
+| `hallmark` | بيبني صفحات ضد شكل الـ AI من 50 ثيم؛ توليد الصور فيه بمفتاح Together وممنوع في مشروع قاعدته "ولا صورة AI" | [nutlope/hallmark](https://github.com/nutlope/hallmark) |
+| `floorplan` | خريطة تفاعلية لكود أي مشروع: الأجزاء والملفات والطلبات وإزاي بيتوصلوا | [haydenschmitty/floorplan](https://github.com/haydenschmitty/floorplan) |
+| `mattpocock-skills` | 27 skill هندسة: TDD، تشخيص الـ bugs، specs وتذاكر، مراجعة كود | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `hyperframes` | فيديو من HTML بالكود (محتاج ffmpeg و Chrome)؛ النشر على HeyGen بحساب بس | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| `ponytail` (اختياري) | بيخلّي الكود أقصر — hooks بتشتغل مع بداية كل جلسة وكل رسالة وكل subagent | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| `impeccable` (اختياري) | تدقيق ونقد الواجهات — hooks بتشتغل مع بداية الجلسة وبعد كل Edit/Write وفي آخرها | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
 
-### Skills (52)
+### Skills (58)
 
 | الـ Skill | بتعمل إيه | المصدر |
 |---|---|---|
@@ -161,6 +184,12 @@ bash ~/claude-toolkit/new-project.sh
 | `form-cro` | تحسين الفورمات | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills/tree/560b762c309d6b96315855d7968727d3bca7df20/skills/form-cro) |
 | `nextjs-app-router-patterns` | أنماط Next.js App Router | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills/tree/560b762c309d6b96315855d7968727d3bca7df20/skills/nextjs-app-router-patterns) |
 | `web-design-guidelines` | قواعد واجهات Vercel، بتتجاب من مصدرها وقت المراجعة | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62/skills/web-design-guidelines) |
+| `security-audit` | تدقيق أمني لكود بفريق agents معزولين (الـ skill اللي بدأ بيها نظام Cloudflare) | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit) |
+| `anatomy` | يشرح فكرة تقنية كجسم isometric تفاعلي بأجزاء دقيقة (محتاج Node و Chrome) | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/.) |
+| `hairline-create` | رسم توضيحي تفاعلي من فكرة، في ملف HTML واحد | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline/tree/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/skills/hairline-create) |
+| `hairline-adopt` | يحوّل SVG عندك لرسم تفاعلي بنفس قواعد hairline | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline/tree/034f4bf9902c6adcf3cf39d82f85e6010cb4e094/skills/hairline-adopt) |
+| `napkin` (اختياري) | بيشتغل في كل جلسة لوحده وبيكتب .claude/napkin.md جوه كل مشروع | [blader/napkin](https://github.com/blader/napkin/tree/27fa60a895de4383b26a539136bc983155cb979c/.) |
+| `astryx` (اختياري) | design system من Meta: لمشروع بيستخدمه بس (bash install.sh --project)، عشان ما يدخلش على هوية مشروع تاني | [meta/astryx](https://github.com/meta/astryx/tree/08c80908b90bec71353fd87a674721680fe4682a/plugins/astryx/skills/astryx) |
 | `brief-intake` | تسجيل كل معلومة من صاحب الشغل في ملف المشروع | [الجايد ده](own/skills/brief-intake) |
 | `review-board` | مجلس 4 مديرين: يتعمل ولا لأ، يتسلّم ولا لأ | [الجايد ده](own/skills/review-board) |
 | `agency-review` | الوكالة كلها تنتقد الشغل بعد التنفيذ وتحسّنه | [الجايد ده](own/skills/agency-review) |
