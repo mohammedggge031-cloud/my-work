@@ -1,0 +1,2 @@
+remotion.mp4 (Remotion 4.0.548, 1-second composition): h264 320x180 1.0 s
+hyperframes.mp4 (npx hyperframes@0.10.17 init + render): h264 1920x1080 10.0 s

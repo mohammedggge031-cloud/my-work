@@ -1,0 +1,11 @@
+PASS  claude discovery                   skills+commands=310 agents=25 plugins=25 mcp={'plugin:claude-mem:mcp-search': 'connected', 'plugin:playwright:playwright': 'connected', 'plugin:21st:21st': 'needs-auth'}
+PASS  ffmpeg libx264 encode              h264 aac 2.000000 
+PASS  whisper transcribe                 "testing the toolkit speech recognition."
+PASS  yt-dlp simulate                    title: Me at the zoo
+PASS  cartoon-episodes assemble.sh       width=1920 height=1080 duration=4.100000 
+PASS  3d-animation edit.py               filter of 488 characters
+PASS  youtube-agent hookscore.py          VERDICT 55 WORKABLE
+PASS  founder-skill unit tests           Ran 29 tests in 0.028s
+PASS  security-audit validators          ℹ pass 65 ℹ fail 0 
+PASS  hallmark sloplint                  1 findings lines on the sample
+PASS  anatomy example build              dial-indicator-light.html dial-indicator.html 

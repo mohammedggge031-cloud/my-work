@@ -1,0 +1,2 @@
+skills+commands=310 agents=25 plugins=25 mcp={'plugin:claude-mem:mcp-search': 'connected', 'plugin:playwright:playwright': 'connected', 'plugin:21st:21st': 'needs-auth'}
+missing: none
